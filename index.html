@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DSGVO-Meldeformular / Formulaire RGPD</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      font-family: 'Inter', 'Segoe UI', sans-serif;
+      background: #f0f2f5;
+      color: #222;
+    }
+    header {
+      background: #2E4057;
+      color: white;
+      padding: 32px 40px 24px;
+      text-align: center;
+      width: 100%;
+    }
+    header h1 { font-size: 1.6rem; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.3px; }
+    header p { font-size: 0.85rem; opacity: 0.7; }
+
+    .form-wrap {
+      width: 100%;
+      max-width: 860px;
+      margin: 32px auto 60px;
+      padding: 0 24px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 32px 36px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      width: 100%;
+    }
+
+    .section-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #2E4057;
+      border-left: 4px solid #2E4057;
+      padding-left: 12px;
+      margin-bottom: 20px;
+    }
+
+    .field { margin-bottom: 20px; }
+    .field:last-child { margin-bottom: 0; }
+
+    label.field-label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #333;
+    }
+    label.field-label .fr {
+      font-weight: 400;
+      color: #777;
+      font-style: italic;
+    }
+    .required { color: #c0392b; margin-left: 2px; }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="number"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1.5px solid #ddd;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      color: #222;
+      background: #fafafa;
+      transition: border 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #2E4057;
+      background: #fff;
+    }
+    textarea { resize: vertical; min-height: 80px; }
+
+    .radio-group, .check-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .radio-group label, .check-group label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      padding: 8px 12px;
+      border: 1.5px solid #e8e8e8;
+      border-radius: 6px;
+      transition: border 0.15s, background 0.15s;
+    }
+    .radio-group label:hover, .check-group label:hover {
+      border-color: #2E4057;
+      background: #f5f7fa;
+    }
+    .radio-group input, .check-group input {
+      margin-top: 2px;
+      width: auto;
+      flex-shrink: 0;
+    }
+    .radio-group label .fr-opt, .check-group label .fr-opt {
+      color: #888;
+      font-style: italic;
+      font-size: 0.82rem;
+      display: block;
+    }
+
+    .hidden { display: none !important; }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      background: #2E4057;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 8px;
+    }
+    .submit-btn:hover { background: #1e2d3d; }
+
+    .note {
+      font-size: 0.8rem;
+      color: #999;
+      margin-top: 4px;
+      font-style: italic;
+    }
+
+    .success-msg {
+      display: none;
+      background: #e8f5e9;
+      border: 1.5px solid #4caf50;
+      border-radius: 8px;
+      padding: 20px 24px;
+      text-align: center;
+      color: #2e7d32;
+      font-weight: 600;
+      font-size: 1rem;
+      margin-top: 16px;
+    }
+
+    .progress-bar-wrap {
+      background: #e0e0e0;
+      border-radius: 4px;
+      height: 6px;
+      margin: 16px 0 0;
+    }
+    .progress-bar {
+      background: #2E4057;
+      height: 6px;
+      border-radius: 4px;
+      transition: width 0.3s;
+      width: 0%;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🔒 DSGVO-Meldeformular / Formulaire de signalement RGPD</h1>
+  <p>Intern – Customer Care &nbsp;|&nbsp; * = Pflichtfeld / champ obligatoire</p>
+  <div class="progress-bar-wrap"><div class="progress-bar" id="progressBar"></div></div>
+</header>
+
+<div class="form-wrap">
+<form id="dsgvoForm" novalidate>
+
+  <!-- ───── ABSCHNITT 1 ───── -->
+  <div class="card">
+    <div class="section-title">🔹 Abschnitt 1 – Allgemeine Angaben / Informations générales</div>
+
+    <div class="field">
+      <label class="field-label">1. E-Mail-Adresse des Mitarbeiters <span class="fr">/ Adresse e-mail de l'agent</span><span class="required">*</span></label>
+      <input type="email" id="email" required placeholder="name@firma.de" />
+    </div>
+
+    <div class="field">
+      <label class="field-label">2. Conversation ID in Dixa <span class="fr">/ ID de conversation dans Dixa</span><span class="required">*</span></label>
+      <input type="text" id="dixaId" required placeholder="z.B. 123456789" />
+    </div>
+
+    <div class="field">
+      <label class="field-label">3. Bestellnummer des betroffenen Kunden <span class="fr">/ Numéro de commande du client concerné</span><span class="required">*</span></label>
+      <input type="text" id="orderNum" required placeholder="z.B. B1234567" />
+    </div>
+
+    <div class="field">
+      <label class="field-label">4. In welchem Shop wurde bestellt? <span class="fr">/ Dans quelle boutique ?</span><span class="required">*</span></label>
+      <select id="shop" required>
+        <option value="">– Bitte wählen / Choisir –</option>
+        <option>kartenmacherei</option>
+        <option>faireparterie</option>
+        <option>Rosemood DE</option>
+        <option>Rosemood UK</option>
+        <option>Rosemood FR</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label class="field-label">5. Wo wurde gedruckt? <span class="fr">/ Où a été imprimée la commande ?</span><span class="required">*</span></label>
+      <select id="printer" required>
+        <option value="">– Bitte wählen / Choisir –</option>
+        <option>CDP</option>
+        <option>Elanders</option>
+        <option>myPoster</option>
+        <option>Treillières</option>
+        <option>Friedmann</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- ───── ABSCHNITT 2 ───── -->
+  <div class="card">
+    <div class="section-title">🔹 Abschnitt 2 – Art des Vorfalls / Type d'incident</div>
+
+    <div class="field">
+      <label class="field-label">6. Um was für einen Vorfall handelt es sich? <span class="fr">/ De quel type d'incident s'agit-il ?</span><span class="required">*</span></label>
+      <div class="radio-group">
+        <label><input type="radio" name="vorfallTyp" value="A" onchange="showSection()" required />
+          <span>📦 A – Problem mit dem Versand / Zustellung<span class="fr-opt">Problème de livraison / transport</span></span>
+        </label>
+        <label><input type="radio" name="vorfallTyp" value="B" onchange="showSection()" />
+          <span>🖨️ B – Problem mit dem Produkt selbst<span class="fr-opt">Problème avec le produit lui-même</span></span>
+        </label>
+        <label><input type="radio" name="vorfallTyp" value="C" onchange="showSection()" />
+          <span>✉️ C – Ich habe Kundendaten eines anderen Kunden versendet<span class="fr-opt">Données d'un autre client envoyées par e-mail</span></span>
+        </label>
+        <label><input type="radio" name="vorfallTyp" value="D" onchange="showSection()" />
+          <span>⚠️ D – Sonstiger DSGVO-Vorfall<span class="fr-opt">Autre incident RGPD</span></span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- ───── ABSCHNITT 3 – B ───── -->
+  <div class="card hidden" id="sectionB">
+    <div class="section-title">🔹 Abschnitt 3 – Problem mit dem Produkt / Problème avec le produit</div>
+
+    <div class="field">
+      <label class="field-label">7. Was hat der Kunde erhalten? <span class="fr">/ Qu'a reçu le client ?</span><span class="required">*</span></label>
+      <div class="radio-group">
+        <label><input type="radio" name="kundeErhalten" value="B1" />
+          <span>B1 – Komplett fremdes Paket – nichts davon gehört dem Kunden<span class="fr-opt">Colis entièrement étranger – rien n'appartient au client</span></span>
+        </label>
+        <label><input type="radio" name="kundeErhalten" value="B2" />
+          <span>B2 – Eigenes Paket + zusätzlich fremde Produkte darin<span class="fr-opt">Colis propre + produits tiers inclus</span></span>
+        </label>
+        <label><input type="radio" name="kundeErhalten" value="B3" />
+          <span>B3 – Eigenes Paket, aber einzelne Seiten / Teile von einem fremden Produkt<span class="fr-opt">Colis propre, mais certaines pages / parties proviennent d'un produit tiers</span></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">8. Was genau war falsch? (Mehrfachauswahl) <span class="fr">/ Qu'est-ce qui était incorrect ?</span><span class="required">*</span></label>
+      <div class="check-group">
+        <label><input type="checkbox" name="wasFalsch" value="Falsches Etikett" /><span>Falsches Etikett auf dem Paket<span class="fr-opt">Étiquette incorrecte sur le colis</span></span></label>
+        <label><input type="checkbox" name="wasFalsch" value="Falsches Cover" /><span>Falsches Deckblatt / Cover<span class="fr-opt">Couverture incorrecte</span></span></label>
+        <label><input type="checkbox" name="wasFalsch" value="Fremde Seiten" /><span>Seiten aus einem anderen Fotobuch / Kalender<span class="fr-opt">Pages d'un autre livre photo / calendrier</span></span></label>
+        <label><input type="checkbox" name="wasFalsch" value="Spezifikationsblätter" /><span>Vertauschte Spezifikationsblätter<span class="fr-opt">Fiches techniques échangées</span></span></label>
+        <label><input type="checkbox" name="wasFalsch" value="Falsches Produkt" /><span>Komplett falsches Produkt (anderes Format)<span class="fr-opt">Produit entièrement différent – autre format</span></span></label>
+        <label><input type="checkbox" name="wasFalsch" value="Falscher Versandpartner" /><span>Produktion hat Paket an falschen Versandpartner übergeben<span class="fr-opt">Colis remis au mauvais transporteur</span></span></label>
+        <label><input type="checkbox" name="wasFalsch" value="Sonstiges" /><span>Sonstiges<span class="fr-opt">Autre</span></span></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">9. Was hat der Kunde bestellt? <span class="fr">/ Qu'a commandé le client ?</span><span class="required">*</span></label>
+      <div class="check-group">
+        <label><input type="checkbox" name="bestellt" value="Fotobuch" /><span>Fotobuch<span class="fr-opt">Livre photo</span></span></label>
+        <label><input type="checkbox" name="bestellt" value="Kalender" /><span>Kalender<span class="fr-opt">Calendrier</span></span></label>
+        <label><input type="checkbox" name="bestellt" value="Karten" /><span>Karten<span class="fr-opt">Cartes</span></span></label>
+        <label><input type="checkbox" name="bestellt" value="Poster" /><span>Poster</span></label>
+        <label><input type="checkbox" name="bestellt" value="Leinwand" /><span>Leinwand<span class="fr-opt">Toile</span></span></label>
+        <label><input type="checkbox" name="bestellt" value="Fotoabzüge" /><span>Fotoabzüge<span class="fr-opt">Tirages photo</span></span></label>
+        <label><input type="checkbox" name="bestellt" value="Sonstiges" /><span>Sonstiges<span class="fr-opt">Autre</span></span></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">10. Format / SKU des bestellten Produkts <span class="fr">/ Format / SKU du produit commandé</span><span class="required">*</span></label>
+      <input type="text" id="sku" placeholder="z.B. PB-A4-HC" />
+    </div>
+
+    <div class="field">
+      <label class="field-label">11. Menge des bestellten Produkts <span class="fr">/ Quantité commandée</span><span class="required">*</span></label>
+      <input type="number" id="menge" min="1" placeholder="z.B. 2" />
+    </div>
+
+    <div class="field">
+      <label class="field-label">12. Was hat der Kunde tatsächlich erhalten? <span class="fr">/ Qu'a réellement reçu le client ?</span><span class="required">*</span></label>
+      <div class="check-group">
+        <label><input type="checkbox" name="erhalten" value="Fotobuch" /><span>Fotobuch<span class="fr-opt">Livre photo</span></span></label>
+        <label><input type="checkbox" name="erhalten" value="Kalender" /><span>Kalender<span class="fr-opt">Calendrier</span></span></label>
+        <label><input type="checkbox" name="erhalten" value="Karten" /><span>Karten<span class="fr-opt">Cartes</span></span></label>
+        <label><input type="checkbox" name="erhalten" value="Poster" /><span>Poster</span></label>
+        <label><input type="checkbox" name="erhalten" value="Leinwand" /><span>Leinwand<span class="fr-opt">Toile</span></span></label>
+        <label><input type="checkbox" name="erhalten" value="Fotoabzüge" /><span>Fotoabzüge<span class="fr-opt">Tirages photo</span></span></label>
+        <label><input type="checkbox" name="erhalten" value="Leeres Paket" /><span>Leeres Paket<span class="fr-opt">Colis vide</span></span></label>
+        <label><input type="checkbox" name="erhalten" value="Sonstiges" /><span>Sonstiges<span class="fr-opt">Autre</span></span></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">13. Einzelartikel- oder Mehrartikelbstellung? <span class="fr">/ Commande à un ou plusieurs articles ?</span><span class="required">*</span></label>
+      <div class="radio-group">
+        <label><input type="radio" name="artikelAnzahl" value="Einzelartikel" /><span>Einzelartikel<span class="fr-opt">Article unique</span></span></label>
+        <label><input type="radio" name="artikelAnzahl" value="Mehrere Artikel" /><span>Mehrere Artikel<span class="fr-opt">Plusieurs articles</span></span></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">14. Ist die eigene Bestellung vollständig angekommen? <span class="fr">/ La commande propre est-elle arrivée complètement ?</span><span class="required">*</span></label>
+      <div class="radio-group">
+        <label><input type="radio" name="bestellungVollstaendig" value="Ja" /><span>Ja / Oui</span></label>
+        <label><input type="radio" name="bestellungVollstaendig" value="Nein" /><span>Nein / Non</span></label>
+        <label><input type="radio" name="bestellungVollstaendig" value="Teilweise" /><span>Teilweise / Partiellement</span></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">15. Sind alle Produkte betroffen? <span class="fr">/ Tous les produits sont-ils concernés ?</span><span class="required">*</span></label>
+      <div class="radio-group">
+        <label><input type="radio" name="alleBetroffen" value="Alle" /><span>Alle / Tous</span></label>
+        <label><input type="radio" name="alleBetroffen" value="Nur ein Teil" /><span>Nur ein Teil / Seulement une partie</span></label>
+        <label><input type="radio" name="alleBetroffen" value="Unbekannt" /><span>Unbekannt / Inconnu</span></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">16. Ist das Etikett korrekt, aber das Produkt falsch? <span class="fr">/ L'étiquette est-elle correcte mais le produit incorrect ?</span><span class="required">*</span></label>
+      <div class="radio-group">
+        <label><input type="radio" name="etikett" value="Ja" /><span>Ja / Oui</span></label>
+        <label><input type="radio" name="etikett" value="Nein" /><span>Nein / Non</span></label>
+        <label><input type="radio" name="etikett" value="Unbekannt" /><span>Unbekannt / Inconnu</span></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">17. War ein Job-Ticket im Paket? <span class="fr">/ Y avait-il un bon de travail dans le colis ?</span><span class="required">*</span></label>
+      <div class="radio-group">
+        <label><input type="radio" name="jobTicket" value="Ja" onchange="toggleField('jobTicketNum', true)" /><span>Ja / Oui</span></label>
+        <label><input type="radio" name="jobTicket" value="Nein" onchange="toggleField('jobTicketNum', false)" /><span>Nein / Non</span></label>
+      </div>
+    </div>
+
+    <div class="field hidden" id="jobTicketNum">
+      <label class="field-label">18. Bestellnummer auf dem Job-Ticket <span class="fr">/ Numéro de commande sur le bon de travail</span></label>
+      <input type="text" id="jobTicketNumVal" placeholder="z.B. B9876543" />
+    </div>
+
+    <div class="field">
+      <label class="field-label">19. Hat das Fremdprodukt dasselbe Format wie das bestellte? <span class="fr">/ Le produit tiers a-t-il le même format ?</span><span class="required">*</span></label>
+      <div class="radio-group">
+        <label><input type="radio" name="fremdFormat" value="Ja" onchange="toggleField('fremdFormatVal', false)" /><span>Ja / Oui</span></label>
+        <label><input type="radio" name="fremdFormat" value="Nein" onchange="toggleField('fremdFormatVal', true)" /><span>Nein / Non</span></label>
+        <label><input type="radio" name="fremdFormat" value="Unbekannt" onchange="toggleField('fremdFormatVal', false)" /><span>Unbekannt / Inconnu</span></label>
+      </div>
+    </div>
+
+    <div class="field hidden" id="fremdFormatVal">
+      <label class="field-label">20. Format des Fremdprodukts <span class="fr">/ Format du produit tiers</span></label>
+      <input type="text" id="fremdFormatInput" placeholder="z.B. PB-A5-SC" />
+    </div>
+
+    <div class="field">
+      <label class="field-label">21. Wie viele Artikel sind Fremdprodukte? <span class="fr">/ Combien d'articles sont des produits tiers ?</span><span class="required">*</span></label>
+      <input type="number" id="fremdAnzahl" min="1" placeholder="z.B. 1" />
+    </div>
+
+    <div class="field">
+      <label class="field-label">22. Sind mehrere Pakete gleichzeitig angekommen? <span class="fr">/ Plusieurs colis sont-ils arrivés en même temps ?</span><span class="required">*</span></label>
+      <div class="radio-group">
+        <label><input type="radio" name="mehrPakete" value="Ja" /><span>Ja / Oui</span></label>
+        <label><input type="radio" name="mehrPakete" value="Nein" /><span>Nein / Non</span></label>
+        <label><input type="radio" name="mehrPakete" value="Unbekannt" /><span>Unbekannt / Inconnu</span></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">23. Foto des falschen Produkts (nur Cover) oder falsche Seiten <span class="fr">/ Photo du produit incorrect (couverture) ou pages incorrectes</span></label>
+      <input type="file" id="foto" accept="image/*" />
+      <p class="note">Optional / Facultatif</p>
+    </div>
+  </div>
+
+  <!-- ───── ABSCHNITT 4 – A ───── -->
+  <div class="card hidden" id="sectionA">
+    <div class="section-title">🔹 Abschnitt 4 – Problem mit dem Versand / Problème de livraison</div>
+
+    <div class="field">
+      <label class="field-label">24. Was genau ist beim Versand passiert? <span class="fr">/ Que s'est-il passé lors de la livraison ?</span><span class="required">*</span></label>
+      <div class="radio-group">
+        <label><input type="radio" name="versandProblem" value="Falsche Adresse" /><span>Paket an falsche Adresse geliefert<span class="fr-opt">Colis livré à la mauvaise adresse</span></span></label>
+        <label><input type="radio" name="versandProblem" value="Falscher Versandpartner" /><span>Produktion hat Paket an falschen Versandpartner übergeben<span class="fr-opt">Colis remis au mauvais transporteur</span></span></label>
+        <label><input type="radio" name="versandProblem" value="Verloren" /><span>Paket verloren<span class="fr-opt">Colis perdu</span></span></label>
+        <label><input type="radio" name="versandProblem" value="Sonstiges" /><span>Sonstiges<span class="fr-opt">Autre</span></span></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">25. Welcher Versandpartner war betroffen? <span class="fr">/ Quel transporteur était concerné ?</span><span class="required">*</span></label>
+      <div class="radio-group">
+        <label><input type="radio" name="versandPartner" value="DHL" /><span>DHL</span></label>
+        <label><input type="radio" name="versandPartner" value="DPD" /><span>DPD</span></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">26. Wer meldet den Vorfall? <span class="fr">/ Qui signale l'incident ?</span><span class="required">*</span></label>
+      <div class="radio-group">
+        <label><input type="radio" name="melderVersand" value="Unser Kunde" /><span>Unser Kunde<span class="fr-opt">Notre client</span></span></label>
+        <label><input type="radio" name="melderVersand" value="Tatsächlicher Empfänger" /><span>Der tatsächliche Empfänger<span class="fr-opt">Le destinataire réel</span></span></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">27. Status des Sendungsverlaufs? <span class="fr">/ Statut du suivi d'envoi ?</span><span class="required">*</span></label>
+      <div class="radio-group">
+        <label><input type="radio" name="sendungStatus" value="Scan vorhanden" /><span>Es gibt einen Scan<span class="fr-opt">Il y a un scan</span></span></label>
+        <label><input type="radio" name="sendungStatus" value="Keine Scans seit 3 Tagen" /><span>Keine Scans seit 3 Tagen<span class="fr-opt">Aucun scan depuis 3 jours</span></span></label>
+        <label><input type="radio" name="sendungStatus" value="Nur Ankündigung" /><span>Es gibt nur die Ankündigung<span class="fr-opt">Il n'y a que l'avis de passage</span></span></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">28. Welche Maßnahme wurde ergriffen? <span class="fr">/ Quelle mesure a été prise ?</span><span class="required">*</span></label>
+      <div class="radio-group">
+        <label><input type="radio" name="massnahme" value="Nachdruck" /><span>Nachdruck ausgelöst<span class="fr-opt">Réimpression déclenchée</span></span></label>
+        <label><input type="radio" name="massnahme" value="Gutschrift" /><span>Gutschrift geschrieben<span class="fr-opt">Avoir émis</span></span></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- ───── ABSCHNITT 5 – C ───── -->
+  <div class="card hidden" id="sectionC">
+    <div class="section-title">🔹 Abschnitt 5 – Fremddaten per E-Mail versendet / Données tierces envoyées par e-mail</div>
+
+    <div class="field">
+      <label class="field-label">29. Was wurde versendet? <span class="fr">/ Qu'a-t-on envoyé ?</span><span class="required">*</span></label>
+      <div class="radio-group">
+        <label><input type="radio" name="versandtDaten" value="Vorschau" /><span>Vorschau eines anderen Kunden<span class="fr-opt">Aperçu d'un autre client</span></span></label>
+        <label><input type="radio" name="versandtDaten" value="Persönliche Daten" /><span>Persönliche Daten eines anderen Kunden<span class="fr-opt">Données personnelles d'un autre client</span></span></label>
+        <label><input type="radio" name="versandtDaten" value="Zugangsdaten" /><span>Zugangsdaten eines fremden Kundenkontos<span class="fr-opt">Identifiants d'un compte client tiers</span></span></label>
+        <label><input type="radio" name="versandtDaten" value="Sonstiges" /><span>Sonstiges<span class="fr-opt">Autre</span></span></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- ───── ABSCHNITT 6 – D ───── -->
+  <div class="card hidden" id="sectionD">
+    <div class="section-title">🔹 Abschnitt 6 – Sonstiger Vorfall / Autre incident RGPD</div>
+
+    <div class="field">
+      <label class="field-label">30. Hat der Kunde ein Kundenkonto? <span class="fr">/ Le client a-t-il un compte client ?</span><span class="required">*</span></label>
+      <div class="radio-group">
+        <label><input type="radio" name="kundenkonto" value="Ja" /><span>Ja / Oui</span></label>
+        <label><input type="radio" name="kundenkonto" value="Nein" /><span>Nein / Non</span></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">31. Kurzbeschreibung des Vorfalls <span class="fr">/ Brève description de l'incident</span><span class="required">*</span></label>
+      <textarea id="sonstigesBeschreibung" placeholder="Bitte kurz beschreiben / Veuillez décrire brièvement..."></textarea>
+    </div>
+  </div>
+
+  <!-- ───── ABSCHNITT 7 – ALLE ───── -->
+  <div class="card hidden" id="sectionAll">
+    <div class="section-title">🔹 Abschnitt 7 – Betroffene Daten & Abschluss / Données concernées & Clôture</div>
+
+    <div class="field">
+      <label class="field-label">32. Welche Daten sind auf den Produkten erkennbar? <span class="fr">/ Quelles données sont visibles sur les produits ?</span></label>
+      <div class="check-group">
+        <label><input type="checkbox" name="datenArt" value="Personenbilder" /><span>Personenbilder allgemein<span class="fr-opt">Photos de personnes en général</span></span></label>
+        <label><input type="checkbox" name="datenArt" value="Kinderbilder" /><span>Bilder von Kindern<span class="fr-opt">Photos d'enfants</span></span></label>
+        <label><input type="checkbox" name="datenArt" value="Unbekleidet" /><span>Bilder von (teilweise) unbekleideten Personen<span class="fr-opt">Photos de personnes (partiellement) dévêtues</span></span></label>
+        <label><input type="checkbox" name="datenArt" value="Religiös" /><span>Religiöse Inhalte<span class="fr-opt">Contenu religieux</span></span></label>
+        <label><input type="checkbox" name="datenArt" value="Adressdaten" /><span>Adress- / Geburtsdaten<span class="fr-opt">Données d'adresse / de naissance</span></span></label>
+        <label><input type="checkbox" name="datenArt" value="Keine Daten" /><span>Keine erkennbaren Daten<span class="fr-opt">Aucune donnée identifiable</span></span></label>
+        <label><input type="checkbox" name="datenArt" value="Unbekannt" /><span>Unbekannt<span class="fr-opt">Inconnu</span></span></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">33. Wurde eine Gutschrift erstellt? <span class="fr">/ Un avoir a-t-il été émis ?</span><span class="required">*</span></label>
+      <div class="radio-group">
+        <label><input type="radio" name="gutschrift" value="Ja" onchange="toggleField('gutschriftBetrag', true)" /><span>Ja / Oui</span></label>
+        <label><input type="radio" name="gutschrift" value="Nein" onchange="toggleField('gutschriftBetrag', false)" /><span>Nein / Non</span></label>
+      </div>
+    </div>
+
+    <div class="field hidden" id="gutschriftBetrag">
+      <label class="field-label">34. Höhe der Gutschrift (€) <span class="fr">/ Montant de l'avoir (€)</span></label>
+      <input type="number" id="gutschriftBetragVal" min="0" step="0.01" placeholder="z.B. 29.99" />
+    </div>
+
+    <div class="field">
+      <label class="field-label">35. Wurde das DSGVO-Meldeformular ausgefüllt? <span class="fr">/ Le formulaire RGPD a-t-il été rempli ?</span><span class="required">*</span></label>
+      <div class="radio-group">
+        <label><input type="radio" name="formularAusgefuellt" value="Ja" /><span>Ja / Oui</span></label>
+        <label><input type="radio" name="formularAusgefuellt" value="Nein" /><span>Nein / Non</span></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">36. Datum der Meldung <span class="fr">/ Date du signalement</span><span class="required">*</span></label>
+      <input type="date" id="datumMeldung" required />
+    </div>
+  </div>
+
+  <!-- ───── RETOURE – nur B ───── -->
+  <div class="card hidden" id="sectionRetoure">
+    <div class="section-title">📦 Retoure / Retour <span style="font-size:0.8rem; font-weight:400; color:#888;">— nur bei Produktproblem / uniquement si option B</span></div>
+
+    <div class="field">
+      <label class="field-label">37. Status des Retourlabels? <span class="fr">/ Statut de l'étiquette de retour ?</span><span class="required">*</span></label>
+      <div class="radio-group">
+        <label><input type="radio" name="retourStatus" value="Erstellt" onchange="toggleField('sendungsNummerField', true)" /><span>Retourlabel erstellt<span class="fr-opt">Étiquette de retour créée</span></span></label>
+        <label><input type="radio" name="retourStatus" value="Nicht möglich" onchange="toggleField('sendungsNummerField', false)" /><span>Retourlabel kann nicht erstellt werden<span class="fr-opt">Impossible de créer l'étiquette de retour</span></span></label>
+        <label><input type="radio" name="retourStatus" value="Zerstört" onchange="toggleField('sendungsNummerField', false)" /><span>Paket wurde bereits vom Kunden zerstört<span class="fr-opt">Le colis a déjà été détruit par le client</span></span></label>
+      </div>
+    </div>
+
+    <div class="field hidden" id="sendungsNummerField">
+      <label class="field-label">38. Sendungsnummer des Retourlabels <span class="fr">/ Numéro d'envoi de l'étiquette de retour</span></label>
+      <input type="text" id="sendungsNummer" placeholder="z.B. JJGXXXXXXXXX" />
+    </div>
+  </div>
+
+  <!-- ───── SUBMIT ───── -->
+  <div class="card hidden" id="submitCard">
+    <button type="submit" class="submit-btn">✅ Formular absenden / Envoyer le formulaire</button>
+  </div>
+
+  <div class="success-msg" id="successMsg">
+    ✅ Vielen Dank! Der Vorfall wurde erfolgreich gemeldet.<br>
+    <span style="font-weight:400; font-size:0.9rem;">Merci ! L'incident a bien été signalé.</span>
+  </div>
+
+</form>
+</div>
+
+<script>
+  // Set today's date
+  document.getElementById('datumMeldung').valueAsDate = new Date();
+
+  function showSection() {
+    const val = document.querySelector('input[name="vorfallTyp"]:checked')?.value;
+    document.getElementById('sectionA').classList.add('hidden');
+    document.getElementById('sectionB').classList.add('hidden');
+    document.getElementById('sectionC').classList.add('hidden');
+    document.getElementById('sectionD').classList.add('hidden');
+    document.getElementById('sectionRetoure').classList.add('hidden');
+    document.getElementById('sectionAll').classList.remove('hidden');
+    document.getElementById('submitCard').classList.remove('hidden');
+
+    if (val === 'A') document.getElementById('sectionA').classList.remove('hidden');
+    if (val === 'B') {
+      document.getElementById('sectionB').classList.remove('hidden');
+      document.getElementById('sectionRetoure').classList.remove('hidden');
+    }
+    if (val === 'C') document.getElementById('sectionC').classList.remove('hidden');
+    if (val === 'D') document.getElementById('sectionD').classList.remove('hidden');
+
+    updateProgress();
+  }
+
+  function toggleField(id, show) {
+    document.getElementById(id).classList.toggle('hidden', !show);
+  }
+
+  function updateProgress() {
+    const val = document.querySelector('input[name="vorfallTyp"]:checked')?.value;
+    const map = { A: 60, B: 60, C: 50, D: 50 };
+    document.getElementById('progressBar').style.width = (map[val] || 20) + '%';
+  }
+
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyrn2aL7o1Xw1MBzfU9p1cb-bJH6uk4Dbx9YDASuQFeqILCgtJX-mqw_XyM74tkkeQ/exec';
+
+  document.getElementById('dsgvoForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const getRadio = (name) => document.querySelector(`input[name="${name}"]:checked`)?.value || '';
+    const getChecks = (name) => Array.from(document.querySelectorAll(`input[name="${name}"]:checked`)).map(i => i.value).join(', ');
+    const getVal = (id) => document.getElementById(id)?.value || '';
+
+    const data = {
+      email:                   getVal('email'),
+      dixaId:                  getVal('dixaId'),
+      orderNum:                getVal('orderNum'),
+      shop:                    getVal('shop'),
+      printer:                 getVal('printer'),
+      vorfallTyp:              getRadio('vorfallTyp'),
+      kundeErhalten:           getRadio('kundeErhalten'),
+      wasFalsch:               getChecks('wasFalsch'),
+      bestellt:                getChecks('bestellt'),
+      sku:                     getVal('sku'),
+      menge:                   getVal('menge'),
+      erhalten:                getChecks('erhalten'),
+      artikelAnzahl:           getRadio('artikelAnzahl'),
+      bestellungVollstaendig:  getRadio('bestellungVollstaendig'),
+      alleBetroffen:           getRadio('alleBetroffen'),
+      etikett:                 getRadio('etikett'),
+      jobTicket:               getRadio('jobTicket'),
+      jobTicketNum:            getVal('jobTicketNumVal'),
+      fremdFormat:             getRadio('fremdFormat'),
+      fremdFormatInput:        getVal('fremdFormatInput'),
+      fremdAnzahl:             getVal('fremdAnzahl'),
+      mehrPakete:              getRadio('mehrPakete'),
+      versandProblem:          getRadio('versandProblem'),
+      versandPartner:          getRadio('versandPartner'),
+      melderVersand:           getRadio('melderVersand'),
+      sendungStatus:           getRadio('sendungStatus'),
+      massnahme:               getRadio('massnahme'),
+      versandtDaten:           getRadio('versandtDaten'),
+      kundenkonto:             getRadio('kundenkonto'),
+      sonstigesBeschreibung:   getVal('sonstigesBeschreibung'),
+      datenArt:                getChecks('datenArt'),
+      gutschrift:              getRadio('gutschrift'),
+      gutschriftBetrag:        getVal('gutschriftBetragVal'),
+      formularAusgefuellt:     getRadio('formularAusgefuellt'),
+      datumMeldung:            getVal('datumMeldung'),
+      retourStatus:            getRadio('retourStatus'),
+      sendungsNummer:          getVal('sendungsNummer'),
+    };
+
+    const btn = document.querySelector('.submit-btn');
+    btn.textContent = '⏳ Wird gesendet...';
+    btn.disabled = true;
+
+    fetch(SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    })
+    .then(() => {
+      document.getElementById('progressBar').style.width = '100%';
+      document.getElementById('submitCard').classList.add('hidden');
+      document.getElementById('successMsg').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    })
+    .catch(() => {
+      btn.textContent = '❌ Fehler – bitte nochmal versuchen';
+      btn.disabled = false;
+    });
+  });
+</script>
+</body>
+</html>
